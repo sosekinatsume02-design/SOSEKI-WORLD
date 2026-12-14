@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10091d">
+<title>SOSEKI WORLD | Tu universo</title>
+<style>
+:root{--bg:#0b0712;--panel:#171022;--panel2:#211431;--purple:#a855f7;--pink:#e879f9;--text:#f7efff;--muted:#c5b5d6;--line:#39234f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 5%,#35104f 0,transparent 34%),radial-gradient(ellipse at 5% 35%,#1d1238 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b0712df;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:70px}.brand{font-weight:950;letter-spacing:2px;font-size:1.08rem}.brand span{color:var(--pink);text-shadow:0 0 18px #d946ef}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:.9rem;color:var(--muted)}nav a:hover{color:white}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:10px}
+.hero{min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:70px 0}
+.eyebrow{color:#e9b8ff;letter-spacing:3px;text-transform:uppercase;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.94;letter-spacing:-4px;margin:18px 0}
+h1 span{color:var(--pink);text-shadow:0 0 28px #a855f788}.lead{color:var(--muted);font-size:1.08rem;line-height:1.7;max-width:560px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:13px 19px;font-weight:800;border:1px solid var(--purple);background:linear-gradient(135deg,#9333ea,#6b21a8);box-shadow:0 0 25px #9333ea44}.btn.secondary{background:#ffffff08;border-color:#ffffff30;box-shadow:none}
+.art{height:420px;position:relative;border:1px solid #c084fc55;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 44%,#a855f755 0 12%,transparent 44%),radial-gradient(circle at 50% 50%,#31114b,#10091d 68%);box-shadow:0 0 70px #9333ea22}
+.orbit{position:absolute;inset:11%;border:1px solid #e879f977;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 22px #c026d355,inset 0 0 20px #c026d322}.orbit.two{inset:20%;transform:rotate(35deg);border-style:dashed}
+.sig{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(7rem,19vw,13rem);font-weight:1000;color:#e9d5ff;text-shadow:0 0 12px #d946ef,0 0 45px #9333ea;opacity:.9}
+.tag{position:absolute;bottom:22px;left:22px;background:#10091dcc;border:1px solid #c084fc66;padding:10px 14px;border-radius:12px;color:#ead8ff;font-size:.8rem;letter-spacing:1px}
+section{padding:62px 0;scroll-margin-top:85px}.section-head{margin-bottom:25px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:8px 0}.section-head p{color:var(--muted);margin:0;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#211431,#120c1d);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:190px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#a855f7;box-shadow:0 14px 38px #0005}.icon{font-size:2rem}.card h3{margin:14px 0 8px}.card p{color:var(--muted);line-height:1.6;margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{min-height:220px;border-radius:18px;border:1px solid #9d4edd66;display:flex;align-items:end;padding:18px;overflow:hidden;position:relative;background:radial-gradient(circle at 65% 25%,#d946ef88,transparent 25%),linear-gradient(145deg,#35104f,#130b21 65%)}.tile:nth-child(2){background:radial-gradient(circle at 30% 35%,#7c3aedaa,transparent 28%),linear-gradient(145deg,#25134b,#10091d)}.tile:nth-child(3){background:radial-gradient(circle at 70% 30%,#ec489988,transparent 25%),linear-gradient(145deg,#45113f,#10091d)}.tile strong{position:relative;z-index:1;font-size:1.05rem}.tile:before{content:"✦";position:absolute;right:22px;top:8px;font-size:7rem;color:#fff2;text-shadow:0 0 30px #d946ef}
+
+.avatar-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.avatar-frame{width:170px;height:170px;flex:0 0 170px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#e879f9,#7e22ce,#c084fc);box-shadow:0 0 18px #a855f7,0 0 42px #9333ea77}
+.avatar-frame img{width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:50%;border:3px solid #170d2b;display:block}
+.avatar-copy{flex:1;min-width:180px}
+.avatar-copy p{color:var(--muted);line-height:1.7}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:#171022;border:1px solid var(--line);border-radius:18px;padding:25px}.panel p{color:var(--muted);line-height:1.7}
+footer{border-top:1px solid #ffffff18;padding:28px 0;color:var(--muted);font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0}.art{height:310px}.cards,.gallery{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}nav{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 4%;background:#10091d;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}}
+@media(max-width:480px){.cards,.gallery{grid-template-columns:1fr}h1{letter-spacing:-2px}.art{height:270px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#inicio">SOSEKI <span>WORLD</span></a>
+  <button class="menu" id="menuBtn" aria-label="Abrir menú">☰</button>
+  <nav id="nav"><a href="#inicio">Inicio</a><a href="#anime">Anime</a><a href="#gaming">Gaming</a><a href="#perfil">Mi perfil</a><a href="#tech">Tecnología</a></nav>
+</div></header>
+<main>
+<section class="wrap hero" id="inicio">
+  <div><div class="eyebrow">Bienvenido a mi universo</div>
+    <h1>SOSEKI<br><span>WORLD</span></h1>
+    <p class="lead">Un espacio donde se encuentran el anime, los videojuegos, la tecnología y mis proyectos. Explora, descubre y disfruta.</p>
+    <div class="actions"><a class="btn" href="#anime">Explorar el mundo ✦</a><a class="btn secondary" href="#perfil">Conocerme</a></div>
+  </div>
+  <div class="art" aria-label="Emblema mágico violeta decorativo"><div class="orbit"></div><div class="orbit two"></div><div class="sig">S</div><div class="tag">✧ PURPLE UNIVERSE ✧</div></div>
+</section>
+<section class="wrap" id="anime"><div class="section-head"><div class="eyebrow">01 / Anime zone</div><h2>Anime y manga</h2><p>Mi rincón para personajes, series, ilustraciones y mundos fantásticos.</p></div>
+  <div class="gallery"><div class="tile"><strong>Personajes favoritos</strong></div><div class="tile"><strong>Galería anime</strong></div><div class="tile"><strong>Mundos fantásticos</strong></div></div>
+</section>
+<section class="wrap" id="gaming"><div class="section-head"><div class="eyebrow">02 / Player zone</div><h2>Gaming</h2><p>Juegos que me gustan, recomendaciones y aventuras digitales.</p></div>
+  <div class="cards"><article class="card"><div class="icon">🎮</div><h3>Mis videojuegos</h3><p>Una lista de los juegos que estoy jugando y mis favoritos.</p></article><article class="card"><div class="icon">🏆</div><h3>Logros y retos</h3><p>Un espacio para compartir objetivos y momentos destacados.</p></article><article class="card"><div class="icon">🕹️</div><h3>Recomendaciones</h3><p>Descubre juegos nuevos y experiencias para probar.</p></article></div>
+</section>
+<section class="wrap" id="perfil"><div class="section-head"><div class="eyebrow">03 / About me</div><h2>Mi perfil</h2><p>Este espacio es tuyo. Puedes editar el texto para presentarte como quieras.</p></div>
+  <div class="about"><div class="panel"><div class="avatar-wrap"><div class="avatar-frame"><img src="soseki-avatar.png" alt="Avatar anime de Soseki con ojos rojos y aura violeta"></div><div class="avatar-copy"><div class="icon">🌙</div><h3>Hola, soy Soseki</h3><p>¡Bienvenido a mi mundo! Me gustan el anime, los videojuegos y la tecnología. Este sitio reúne mis intereses y proyectos en un solo lugar.</p></div></div></div><div class="panel"><div class="icon">✨</div><h3>Mi lema</h3><p>“Imagina, crea y explora sin límites”.</p><p><small>Personaliza esta frase con tu propio lema.</small></p></div></div>
+</section>
+<section class="wrap" id="tech"><div class="section-head"><div class="eyebrow">04 / Tech lab</div><h2>Tecnología y proyectos</h2><p>Ideas, aplicaciones, creación digital y cosas nuevas que voy aprendiendo.</p></div>
+  <div class="cards"><article class="card"><div class="icon">💻</div><h3>Aplicaciones</h3><p>Herramientas y apps interesantes.</p></article><article class="card"><div class="icon">🚀</div><h3>Mis proyectos</h3><p>Experimentos, creaciones e ideas en desarrollo.</p></article><article class="card"><div class="icon">🎨</div><h3>Creación digital</h3><p>Avatares, diseños y contenido creativo.</p></article></div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> SOSEKI WORLD</span><span>Hecho con ✦ y energía violeta</span></div></footer>
+<script>
+const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+btn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
